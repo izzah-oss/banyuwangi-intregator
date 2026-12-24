@@ -1,155 +1,270 @@
 # Banyuwangi Integrator
 
-### Multi-Vendor Product Data Integration System
+### Multi-Vendor Product Data Integration & System Interoperability
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?logo=nodedotjs)](https://nodejs.org/)
-[![Express.js](https://img.shields.io/badge/Express.js-Backend-black?logo=express)](https://expressjs.com/)
+[![Express](https://img.shields.io/badge/Express.js-Framework-black?logo=express)](https://expressjs.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql)](https://www.postgresql.org/)
 [![Neon](https://img.shields.io/badge/Neon-Cloud%20Database-00E599?logo=neon)](https://neon.tech/)
 [![Vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)](https://vercel.com/)
 
-**Banyuwangi Integrator** is a backend-based product data integration system developed to process and standardize product information from different vendor sources into a centralized database.
+**Banyuwangi Integrator** is a backend engineering project focused on multi-vendor data integration and system interoperability.
 
-The system uses **Node.js, Express.js, and PostgreSQL (Neon)** to handle vendor data consumption, field mapping, data normalization, and database synchronization.
+The project demonstrates how product information from different vendor systems can be accessed through independent REST APIs, transformed into a standardized data structure, and synchronized into a centralized database.
 
-This project demonstrates the implementation of backend integration workflows, REST API development, and structured data management for a multi-vendor marketplace environment.
-
----
-
-## Live Deployment
-
-🌐 **Production:** [banyuwangi-integrator.vercel.app](https://banyuwangi-integrator.vercel.app)
-
-📂 **GitHub Repository:** [izzah-oss/banyuwangi-integrator](https://github.com/izzah-oss/banyuwangi-integrator)
+Built with **Node.js, Express.js, JavaScript, and PostgreSQL (Neon)**, this project addresses data inconsistencies across vendor platforms through data mapping, normalization, and integration workflows.
 
 ---
 
-## Project Overview
+## Live Application
 
-In a multi-vendor marketplace environment, each vendor may provide product information using different data structures, field names, and value formats.
+🌐 **Production Deployment:**  
+https://banyuwangi-integrator.vercel.app
 
-These differences make it difficult to consolidate product information into a single database.
+📂 **Main Repository:**  
+https://github.com/izzah-oss/banyuwangi-integrator
 
-Banyuwangi Integrator addresses this challenge by implementing a centralized data processing workflow that transforms vendor-specific product information into a standardized format.
+## Project Ecosystem
 
-The system consists of two main components:
+This project consists of three independent repositories working within one multi-vendor integration ecosystem.
 
-- **Integration Service:** Processes vendor data, performs mapping and normalization, and synchronizes product records into PostgreSQL.
-- **Vendor API Service:** Provides vendor product data through an HTTP REST API using Express.js.
-
-## Key Features
-
-| Feature | Description |
-|---|---|
-| Vendor Data Consumption | Reads product datasets from JSON sources. |
-| Data Mapping | Maps vendor-specific fields into a unified product structure. |
-| Price Normalization | Converts string-based prices into integer values. |
-| Discount Calculation | Applies a 10% discount to the original product price. |
-| Stock Normalization | Converts vendor stock information into standardized statuses. |
-| REST API | Exposes Vendor B product data through an Express endpoint. |
-| Database Synchronization | Stores processed product records in PostgreSQL. |
-| Cloud Database | Uses Neon as the PostgreSQL hosting platform. |
+| Component | Repository | Main Responsibility |
+|---|---|---|
+| Vendor A API | [vendorA](https://github.com/izzah-oss/vendorA) | Provides legacy-format product data |
+| Vendor B API | [vendor-b](https://github.com/izzah-oss/vendor-b) | Provides standardized-format product data |
+| Main Integrator | [banyuwangi-integrator](https://github.com/izzah-oss/banyuwangi-integrator) | Processes and normalizes vendor data |
 
 ---
 
-## Technology Stack
+## Problem Statement
 
-| Technology | Purpose |
-|---|---|
-| JavaScript | Main programming language |
-| Node.js | Backend runtime environment |
-| Express.js | REST API development |
-| PostgreSQL | Relational database |
-| Neon | Cloud PostgreSQL database |
-| node-postgres (`pg`) | PostgreSQL database connectivity |
-| Axios | HTTP client dependency |
-| dotenv | Environment variable management |
-| Nodemon | Development server utility |
-| JSON | Vendor data format |
-| Vercel | Deployment platform |
-| Git & GitHub | Version control |
+In a multi-vendor marketplace environment, different vendors often maintain their own data structures, field naming conventions, and data types.
+
+For example:
+
+- Vendor A represents product prices as strings.
+- Vendor B represents product prices as numeric values.
+- Vendor A uses text-based stock descriptions.
+- Vendor B uses Boolean values to represent product availability.
+
+These differences create interoperability challenges when combining product information into a centralized database.
+
+Banyuwangi Integrator demonstrates an approach to addressing these challenges through independent API services and a centralized data normalization workflow.
 
 ---
 
 ## System Architecture
 
-The application implements a data integration workflow consisting of vendor data sources, data processing, API services, and centralized database storage.
+The system is designed around three main components:
+
+### 1. Vendor A Service
+
+An Express.js REST API connected to PostgreSQL (Neon), providing product information from the `products_vendor_a` table.
+
+### 2. Vendor B Service
+
+An Express.js REST API connected to PostgreSQL (Neon), providing product information from the `products_vendor_b` table.
+
+### 3. Central Integration Service
+
+A Node.js application responsible for consuming vendor datasets, mapping different data structures, normalizing product attributes, and synchronizing processed records into a centralized PostgreSQL database.
+
+### Architecture Diagram
 
 ```text
-       VENDOR DATA SOURCES
-                |
-        +-------+-------+
-        |               |
-        v               v
-   Vendor A JSON   Vendor B JSON
-        |               |
-        |               v
-        |        Express.js API
-        |               |
-        |        GET /api/v2/products/distro
-        |               |
-        +-------+-------+
-                |
-                v
-       DATA INTEGRATION
-                |
-        +---------------+
-        | Data Mapping   |
-        +---------------+
-                |
-                v
-        +---------------+
-        | Normalization  |
-        +---------------+
-                |
-                v
-        +---------------+
-        | Price & Stock  |
-        | Transformation|
-        +---------------+
-                |
-                v
-        +---------------+
-        | PostgreSQL     |
-        | Neon Database  |
-        +---------------+
+                MULTI-VENDOR ECOSYSTEM
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+       +-------------+           +-------------+
+       |  VENDOR A   |           |  VENDOR B   |
+       |  REST API   |           |  REST API   |
+       +-------------+           +-------------+
+              |                         |
+              v                         v
+       +-------------+           +-------------+
+       | Neon DB     |           | Neon DB     |
+       | products_   |           | products_   |
+       | vendor_a    |           | vendor_b    |
+       +-------------+           +-------------+
+              |                         |
+              +------------+------------+
+                           |
+                           v
+                +----------------------+
+                |  DATA INTEGRATION    |
+                |  NODE.JS SERVICE     |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |  DATA MAPPING        |
+                |  NORMALIZATION       |
+                |  TRANSFORMATION      |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                | STANDARDIZED PRODUCT |
+                | DATA STRUCTURE       |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                | CENTRAL DATABASE     |
+                | POSTGRESQL (NEON)    |
+                +----------------------+
 ```
 
-*Architecture overview of the intended vendor integration workflow. The current integration script implements Vendor A mapping, while Vendor B API is exposed separately.*
+*The diagram represents the intended integration architecture. The current integration script still uses local JSON input files; direct API consumption from both vendor services is a subsequent integration step.*
 
 ---
 
-## Core Implementation
+## Vendor API Documentation
 
-### 1. Vendor Data Consumption
+### Vendor A — Legacy Product API
 
-The integration service reads vendor product datasets from JSON files using Node.js File System (`fs`).
+**Repository:** [github.com/izzah-oss/vendorA](https://github.com/izzah-oss/vendorA)
 
-Example data sources:
+Vendor A provides product information through an Express.js API connected to Neon PostgreSQL.
 
-- `vendor_a.json`
-- `vendor_b.json`
-- `vendor_c.json`
+**Technology Stack:**
+- Node.js
+- Express.js
+- PostgreSQL
+- Neon
+- node-postgres (`pg`)
+- dotenv
+- CORS
 
-This approach allows vendor datasets to be processed locally before being transformed into a standardized product structure.
+**Available Endpoints**
 
-### 2. Data Mapping & Normalization
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/status` | Checks API availability |
+| GET | `/products/legacy` | Retrieves Vendor A products |
 
-The `mapVendorA()` function transforms Vendor A product attributes into a unified schema.
+**Product Endpoint**
 
-**Original Vendor A Fields:**
+```http
+GET /products/legacy
+```
 
-| Vendor Field | Standardized Field |
+**Data Source:**
+
+```sql
+SELECT kd_produk, nm_brg, hrg, ket_stok
+FROM products_vendor_a
+ORDER BY kd_produk ASC;
+```
+
+**Example JSON Response**
+
+```json
+[
+  {
+    "kd_produk": "A001",
+    "nm_brg": "Sample Product",
+    "hrg": "150000",
+    "ket_stok": "Tersedia"
+  }
+]
+```
+
+Vendor A uses a legacy-style product structure, where price and stock information are represented as strings.
+
+---
+
+### Vendor B — Standard Product API
+
+**Repository:** [github.com/izzah-oss/vendor-b](https://github.com/izzah-oss/vendor-b)
+
+Vendor B provides product information through an Express.js API connected to Neon PostgreSQL.
+
+**Technology Stack:**
+- Node.js
+- Express.js
+- PostgreSQL
+- Neon
+- node-postgres (`pg`)
+- dotenv
+- CORS
+
+**Available Endpoints**
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/status` | Checks API availability |
+| GET | `/products/standard` | Retrieves Vendor B products |
+
+**Product Endpoint**
+
+```http
+GET /products/standard
+```
+
+**Data Source:**
+
+```sql
+SELECT sku, "productName", price, "isAvailable"
+FROM products_vendor_b
+ORDER BY sku ASC;
+```
+
+**Example JSON Response**
+
+```json
+[
+  {
+    "sku": "B001",
+    "productName": "Sample Product",
+    "price": 150000,
+    "isAvailable": true
+  }
+]
+```
+
+Vendor B uses a standardized product structure with numeric price values and Boolean stock availability.
+
+---
+
+## Data Interoperability & Normalization
+
+One of the core objectives of this project is to transform different vendor data formats into a unified product structure.
+
+### Vendor Data Comparison
+
+| Attribute | Vendor A | Vendor B |
+|---|---|---|
+| Product ID | `kd_produk` | `sku` |
+| Product Name | `nm_brg` | `productName` |
+| Price | `hrg` (String) | `price` (Number) |
+| Stock | `ket_stok` (String) | `isAvailable` (Boolean) |
+
+### Standardized Data Structure
+
+The integration service uses a unified product structure:
+
+| Field | Description |
 |---|---|
-| `kd_produk` | `id_produk` |
-| `nm_brg` | `nama_produk` |
-| `hrg` | `harga_final` |
-| `ket_stok` | `stok_status` |
+| `id_produk` | Product identifier |
+| `nama_produk` | Product name |
+| `harga_final` | Final product price |
+| `stok_status` | Standardized stock status |
+| `sumber_vendor` | Vendor source |
+| `kategori` | Product category |
 
-**Price Transformation**
+### Transformation Logic
 
-The system converts the original price from a string into an integer and applies a 10% discount.
+**1. Field Mapping**
+
+Maps vendor-specific field names into standardized product attributes.
+
+**2. Price Normalization**
+
+Converts string-based price values into integers and applies a 10% discount in the current Vendor A mapping implementation.
 
 ```javascript
 const DISCOUNT = 0.10;
@@ -160,114 +275,68 @@ const finalPrice = Math.round(
 );
 ```
 
-**Stock Normalization**
+**3. Stock Normalization**
 
-Vendor stock information is standardized into two possible values:
+Converts different stock representations into standardized values:
 
 - `Tersedia`
 - `Habis`
 
-```javascript
-const stokStatus =
-    item.ket_stok.toLowerCase() === 'habis'
-        ? 'Habis'
-        : 'Tersedia';
-```
+**4. Database Synchronization**
 
-### 3. Vendor B REST API
-
-The project includes an Express.js server that provides product information from Vendor B through a REST API endpoint.
-
-**Endpoint:**
-
-```http
-GET /api/v2/products/distro
-```
-
-**Local Development URL:**
-
-```text
-http://localhost:5002/api/v2/products/distro
-```
-
-The server loads `vendor_b.json` when it starts and returns the loaded dataset as a JSON response.
-
-### 4. Database Synchronization
-
-The integration service uses the `pg` package to establish a connection with PostgreSQL hosted on Neon.
-
-The synchronization process includes:
-
-1. Establishing a database connection.
-2. Reading vendor datasets.
-3. Mapping and normalizing product information.
-4. Clearing existing product records.
-5. Inserting normalized product records into the database.
-6. Closing the database connection.
-
-Parameterized SQL queries are used to insert product records.
-
-```sql
-INSERT INTO products (
-    id_produk,
-    nama_produk,
-    harga_final,
-    stok_status,
-    sumber_vendor,
-    kategori
-)
-VALUES ($1, $2, $3, $4, $5, $6);
-```
+Stores normalized product records in the centralized PostgreSQL database using parameterized SQL queries.
 
 ---
 
-## Database Structure
+## Database Architecture
 
-The integration service expects a PostgreSQL table named `products` with the following fields:
+The project uses PostgreSQL hosted on Neon for cloud-based relational data management.
 
-| Column | Description |
+| Database Table | Responsibility |
 |---|---|
-| `id_produk` | Product identifier |
-| `nama_produk` | Product name |
-| `harga_final` | Final product price |
-| `stok_status` | Product availability status |
-| `sumber_vendor` | Vendor source |
-| `kategori` | Product category |
+| `products_vendor_a` | Stores Vendor A source data |
+| `products_vendor_b` | Stores Vendor B source data |
+| `products` | Stores normalized product records |
+
+The vendor-specific tables preserve their respective data structures, while the centralized `products` table represents the standardized data model.
 
 ---
 
-## Project Structure
+## Main Integration Workflow
 
-```text
-banyuwangi-integrator/
-│
-├── index.js
-│   └── Main data integration process
-│
-├── server.js
-│   └── Vendor B REST API service
-│
-├── vendor_a.json
-│   └── Vendor A sample dataset
-│
-├── vendor_b.json
-│   └── Vendor B sample dataset
-│
-├── vendor_c.json
-│   └── Vendor C sample dataset
-│
-├── package.json
-│   └── Project dependencies and scripts
-│
-├── package-lock.json
-│   └── Dependency lockfile
-│
-├── .env.local
-│   └── Database connection configuration
-│
-└── .gitignore
-    └── Files excluded from version control
-```
+The integration process is organized into three primary stages.
+
+### 01. Data Consumption
+
+Retrieves product datasets from vendor sources.
+
+### 02. Mapping & Normalization
+
+Transforms vendor-specific attributes into a standardized schema, including price conversion, discount calculations, and stock normalization.
+
+### 03. Database Synchronization
+
+Stores the resulting standardized product records in the centralized PostgreSQL database.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| JavaScript | Programming language |
+| Node.js | Backend runtime |
+| Express.js | REST API framework |
+| PostgreSQL | Relational database |
+| Neon | Cloud database hosting |
+| node-postgres | Database connectivity |
+| Axios | HTTP client dependency |
+| dotenv | Environment configuration |
+| CORS | Cross-origin resource sharing |
+| JSON | Data interchange format |
+| Nodemon | Development utility |
+| Vercel | Application deployment |
+| Git & GitHub | Version control |
 
 ---
 
@@ -275,124 +344,95 @@ banyuwangi-integrator/
 
 ### Prerequisites
 
-Make sure the following tools are installed:
-
 - Node.js
 - npm
 - Git
-- PostgreSQL database (Neon recommended)
+- Neon PostgreSQL account
 
-### 1. Clone Repository
+### 1. Clone Main Repository
 
 ```bash
 git clone https://github.com/izzah-oss/banyuwangi-integrator.git
-```
-
-### 2. Navigate to Project Directory
-
-```bash
 cd banyuwangi-integrator
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 3. Configure Environment Variables
 
-Create a `.env.local` file in the root directory.
+Create a `.env.local` file:
 
 ```env
 DATABASE_URL=your_neon_database_connection_string
 ```
 
-Replace the placeholder with your actual Neon PostgreSQL connection string.
-
-**Important:** Never expose database credentials or commit `.env.local` to a public repository.
-
-### 5. Prepare Vendor Data
-
-Place the required vendor JSON files in the project root directory:
-
-```text
-vendor_a.json
-vendor_b.json
-vendor_c.json
-```
-
-Ensure the data structure matches the fields expected by the integration functions.
-
-### 6. Run Data Integration
+### 4. Run Integration Service
 
 ```bash
 npm start
 ```
 
-This command executes `index.js` and starts the database integration process.
-
-### 7. Run Vendor B API
-
-In a separate terminal:
+### 5. Run Vendor A Service
 
 ```bash
-node server.js
+git clone https://github.com/izzah-oss/vendorA.git
+cd vendorA
+npm install
+npm start
 ```
 
-The API will be available at:
+Configure the database connection required by `db.js`.
 
-```text
-http://localhost:5002/api/v2/products/distro
-```
+Default port: `3001`.
 
-### 8. Development Mode
-
-Run the integration service with Nodemon:
+### 6. Run Vendor B Service
 
 ```bash
-npm run dev
+git clone https://github.com/izzah-oss/vendor-b.git
+cd vendor-b
+npm install
+npm start
 ```
+
+Configure the database connection required by `db.js`.
+
+Default port: `3002`.
 
 ---
 
-## Environment Configuration
+## Engineering Highlights
 
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | Neon PostgreSQL connection string |
+This project demonstrates practical implementation of:
 
-The application uses `dotenv` to load database configuration from `.env.local`.
-
----
-
-## Engineering Concepts Demonstrated
-
-This project demonstrates practical backend engineering concepts, including:
-
-- **Data Integration:** Processing product information from different vendor sources.
-- **Data Transformation:** Converting inconsistent vendor data into standardized records.
-- **Data Normalization:** Maintaining consistent product attributes and values.
-- **REST API Development:** Exposing vendor product information through HTTP endpoints.
-- **Database Management:** Connecting and synchronizing records with PostgreSQL.
-- **Environment Configuration:** Managing database credentials securely.
-- **Backend Architecture:** Separating data integration logic from API service logic.
+- **System Interoperability:** Integrating different vendor data structures.
+- **REST API Development:** Building independent API services using Express.js.
+- **Data Integration:** Processing product information from multiple sources.
+- **Data Mapping:** Converting vendor-specific fields into a unified schema.
+- **Data Transformation:** Standardizing prices and stock information.
+- **Database Integration:** Connecting independent backend services to PostgreSQL.
+- **Cloud Database Management:** Using Neon for hosted relational databases.
+- **Backend Architecture:** Separating vendor services from centralized integration logic.
 
 ---
 
 ## Project Information
 
-| Category | Details |
+| Attribute | Details |
 |---|---|
 | Project Name | Banyuwangi Integrator |
-| Project Type | Backend & Data Integration |
-| Language | JavaScript |
+| Project Category | Backend Development & System Interoperability |
+| Programming Language | JavaScript |
 | Runtime | Node.js |
 | Framework | Express.js |
 | Database | PostgreSQL (Neon) |
-| API Architecture | REST API |
-| Deployment Platform | Vercel |
-| Repository | GitHub |
+| Architecture | Multi-Service REST API |
+| Data Format | JSON |
+| Deployment | Vercel |
+| Version Control | GitHub |
 
 ---
 
@@ -400,12 +440,14 @@ This project demonstrates practical backend engineering concepts, including:
 
 **izzah-oss**
 
-Backend Development & Data Integration Project
+Backend Development & System Integration Project
 
 - GitHub: [@izzah-oss](https://github.com/izzah-oss)
-- Repository: [Banyuwangi Integrator](https://github.com/izzah-oss/banyuwangi-integrator)
-- Live Deployment: [banyuwangi-integrator.vercel.app](https://banyuwangi-integrator.vercel.app)
+- Main Project: [Banyuwangi Integrator](https://github.com/izzah-oss/banyuwangi-integrator)
+- Vendor A: [Vendor A API](https://github.com/izzah-oss/vendorA)
+- Vendor B: [Vendor B API](https://github.com/izzah-oss/vendor-b)
+- Live Application: [Banyuwangi Integrator](https://banyuwangi-integrator.vercel.app)
 
 ---
 
-*Developed as a practical implementation of backend development, REST API integration, data transformation, and relational database management.*
+*Developed to demonstrate backend engineering, REST API development, system interoperability, data normalization, and multi-source database integration.*
